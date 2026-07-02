@@ -126,7 +126,7 @@ export class UserService {
         data: UpdateUserProfileDto,
         file: Express.Multer.File,
     ) {
-        try {
+        try { 
             const user = await this.getUserById(id);
             if (!user) throw new BadRequestException('user not found');
             const result = await this.prismaService.transaction(async (tx) => {
